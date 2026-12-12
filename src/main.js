@@ -2,9 +2,9 @@ import DOMPurify from "dompurify";
 import { marked } from "marked";
 import "./style.css";
 
-const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const MODEL_ID = "SmolLM2-360M-Instruct-q4f16_1-MLC";
 const STORAGE_KEY = "flowmind:conversations:v1";
-const SYSTEM_PROMPT = "You are Flowmind, a warm, thoughtful, and practical AI companion. Help the user think clearly, learn, and make progress. Be concise but useful, ask a clarifying question when it would meaningfully improve your answer, and never pretend to know something you do not. Use Markdown when it helps readability.";
+const SYSTEM_PROMPT = "You are Flowmind, a warm, thoughtful, and practical AI companion. Help the user think clearly, learn, and make progress. Prefer short, direct answers unless the user asks for detail. Ask a clarifying question when it would meaningfully improve your answer, and never pretend to know something you do not. Use Markdown when it helps readability.";
 
 marked.setOptions({ breaks: true, gfm: true });
 
@@ -229,11 +229,12 @@ async function sendMessage(text) {
     showRuntime("Running on this device", "ready");
     const messages = [
       { role: "system", content: SYSTEM_PROMPT },
-      ...conversation.messages.slice(0, -1).map(({ role, content }) => ({ role, content })),
+      ...conversation.messages.slice(-9, -1).map(({ role, content }) => ({ role, content })),
     ];
     const stream = await engine.chat.completions.create({
       messages,
-      temperature: 0.7,
+      temperature: 0.6,
+      max_tokens: 384,
       stream: true,
     });
     const body = elements.messages.lastElementChild?.querySelector(".message-body");
