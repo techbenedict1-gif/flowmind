@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <meta
+      name="description"
+      content="Flowmind is your private AI thinking space. No API key, no account, just you and your ideas."
+    />
+    <title>Flowmind — think clearly</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 21.5 13.2 9l4.3 8.3 2.8-5.1L25 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="7" cy="22" r="2" fill="currentColor" />
+              <circle cx="25" cy="22" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <span>flowmind</span>
+          <button class="icon-button sidebar-close" id="close-sidebar" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <button class="new-chat-button" id="new-chat">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>New conversation</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <div class="history-heading">YOUR SPACE</div>
+        <div class="conversation-list" id="conversation-list"></div>
+        <div class="sidebar-spacer"></div>
+
+        <div class="privacy-card">
+          <div class="privacy-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+          </div>
+          <div>
+            <strong>Your thoughts stay yours</strong>
+            <p>AI runs on your device. Chats stay in this browser.</p>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <span class="device-dot"></span>
+          <span>Private by design</span>
+          <span class="footer-version">FLOWMIND · 01</span>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="open-sidebar" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="topbar-title">
+            <span class="topbar-eyebrow">YOUR PERSONAL THINKING SPACE</span>
+            <span class="topbar-name" id="topbar-name">A little more clarity.</span>
+          </div>
+          <div class="topbar-right">
+            <div class="runtime-pill" id="runtime-pill">
+              <span class="runtime-dot" id="runtime-dot"></span>
+              <span id="runtime-label">On-device AI</span>
+            </div>
+            <button class="icon-button clear-button" id="clear-history" title="Clear all conversations" aria-label="Clear all conversations">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="conversation-area" id="conversation-area">
+          <div class="welcome-view" id="welcome-view">
+            <div class="welcome-orbit" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit-core">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M14 42 27 16l9 17 6-10 9 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="14" cy="43" r="3" fill="currentColor" />
+                  <circle cx="51" cy="43" r="3" fill="currentColor" />
+                  <circle cx="27" cy="16" r="2.5" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="orbit-star star-one">✳</span>
+              <span class="orbit-star star-two">✳</span>
+            </div>
+            <p class="welcome-overline">A CLEARER WAY FORWARD</p>
+            <h1>Make room<br />for <em>good ideas.</em></h1>
+            <p class="welcome-copy">A thoughtful AI to help you untangle, explore, and get moving.<br class="desktop-break" /> No sign-up. No API key. Just a little more clarity.</p>
+            <div class="prompt-grid">
+              <button class="prompt-card" data-prompt="Help me break down a big goal into small, doable steps.">
+                <span class="prompt-icon lavender">↗</span>
+                <span><strong>Find a way in</strong><small>Break a big goal into steps</small></span>
+                <span class="prompt-arrow">↗</span>
+              </button>
+              <button class="prompt-card" data-prompt="I have a decision to make. Help me think through the options.">
+                <span class="prompt-icon peach">◌</span>
+                <span><strong>Think it through</strong><small>Get unstuck on a decision</small></span>
+                <span class="prompt-arrow">↗</span>
+              </button>
+              <button class="prompt-card" data-prompt="Give me a simple, beginner-friendly explanation of how habits form.">
+                <span class="prompt-icon mint">✳</span>
+                <span><strong>Learn something</strong><small>Make a tricky idea click</small></span>
+                <span class="prompt-arrow">↗</span>
+              </button>
+              <button class="prompt-card" data-prompt="Help me brainstorm five fresh ideas for a project I'm working on.">
+                <span class="prompt-icon blue">✧</span>
+                <span><strong>Get inspired</strong><small>Start with a blank page</small></span>
+                <span class="prompt-arrow">↗</span>
+              </button>
+            </div>
+            <p class="model-note"><span class="note-spark">✳</span> A small AI model downloads the first time you chat. It stays on this device.</p>
+          </div>
+          <div class="messages" id="messages" hidden></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="load-notice" id="load-notice" hidden>
+            <div class="load-notice-top">
+              <span class="loading-spinner"></span>
+              <span id="load-message">Getting Flowmind ready…</span>
+              <span class="load-percent" id="load-percent"></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          <form class="composer" id="chat-form">
+            <textarea id="message-input" rows="1" placeholder="What’s on your mind?" aria-label="Message Flowmind" maxlength="12000"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-hint"><span class="hint-lock">⌑</span> Private and processed on your device</div>
+              <div class="composer-actions">
+                <span class="char-count" id="char-count"></span>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7" /></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="disclaimer">Flowmind can make mistakes. Use your judgment with important decisions.</p>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
